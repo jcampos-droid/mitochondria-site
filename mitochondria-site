@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Interactive Mitochondria Website</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0; background: #f9f9f9;
+    color: #333;
+  }
+  header {
+    background: #00457c;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: bold;
+  }
+  main {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 12px #aaa;
+  }
+  h2 {
+    color: #00457c;
+    margin-top: 1em;
+  }
+  .tabs {
+    display: flex;
+    margin-top: 10px;
+  }
+  .tab {
+    flex: 1;
+    background: #ccc;
+    padding: 12px 0;
+    text-align: center;
+    cursor: pointer;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: bold;
+    user-select: none;
+    transition: background 0.3s;
+  }
+  .tab:not(:last-child) {
+    border-right: 1px solid white;
+  }
+  .tab.active {
+    background: #00457c;
+    color: white;
+  }
+  .image-area {
+    margin-top: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    max-height: 400px;
+  }
+  .image-area img {
+    width: 100%;
+    display: block;
+  }
+  .qa-section {
+    margin-top: 30px;
+  }
+  details {
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  summary {
+    font-weight: bold;
+    font-size: 1.1em;
+    padding: 8px;
+    background: #0077c2;
+    color: white;
+    border-radius: 6px;
+    user-select: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary {
+    background: #005fa3;
+  }
+  .answer {
+    padding: 12px;
+    background: #eef6fc;
+    border-radius: 0 0 6px 6px;
+    font-size: 1em;
+    line-height: 1.3em;
+  }
+  /* Quiz styles */
+  .quiz-section {
+    margin-top: 40px;
+  }
+  .quiz-question {
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+  .quiz-options {
+    list-style: none;
+    padding-left: 0;
+  }
+  .quiz-options li {
+    margin: 6px 0;
+  }
+  .quiz-options label {
+    cursor: pointer;
+  }
+  button.submit-btn {
+    margin-top: 15px;
+    background: #00457c;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    user-select: none;
+  }
+  button.submit-btn:hover {
+    background: #003663;
+  }
+  .quiz-result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+  footer {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 0.9em;
+    color: #777;
+  }
+  a {
+    color: #00457c;
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<header>Interactive Mitochondria: The Powerhouse of the Cell</header>
+<main>
+  <section>
+    <h2>What does a mitochondrion look like?</h2>
+    <div class="tabs">
+      <div class="tab active" id="tabDiagram">Labeled Diagram</div>
+      <div class="tab" id="tabMicrograph">Electron Micrograph</div>
+    </div>
+    <div class="image-area" id="imageArea">
+      <img src="https://i.imgur.com/3PxBcAI.jpg" alt="Labeled mitochondrion diagram" id="mitoImage" />
+    </div>
+  </section>
+
+  <section class="qa-section">
+    <h2>Questions & Answers</h2>
+    <details>
+      <summary>Where does cellular respiration happen?</summary>
+      <div class="answer">In the cytoplasm and the mitochondria of eukaryotic cells, like those in plants and animals.</div>
+    </details>
+    <details>
+      <summary>What is the fuel for cellular respiration?</summary>
+      <div class="answer">Glucose</div>
+    </details>
+    <details>
+      <summary>What is the equation for cellular respiration?</summary>
+      <div class="answer">
+        Word equation: Glucose + Oxygen → Carbon Dioxide + Water + Energy (ATP)<br />
+        Chemical equation: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + ATP
+      </div>
+    </details>
+    <details>
+      <summary>What is the role of the mitochondria?</summary>
+      <div class="answer">Generate most of the cell's supply of energy, known as adenosine triphosphate (ATP), through a process called cellular respiration.</div>
+    </details>
+    <details>
+      <summary>What is the difference between respiration and breathing?</summary>
+      <div class="answer">Breathing is the physical process of inhaling oxygen and exhaling carbon dioxide, and cellular respiration is the chemical process within cells that uses oxygen to convert food into energy (ATP) and releases carbon dioxide as a waste product.</div>
+    </details>
+    <details>
+      <summary>What organisms breathe through lungs?</summary>
+      <div class="answer">Mammals, birds, reptiles, as well as some amphibians like adult frogs.</div>
+    </details>
+    <details>
+      <summary>What organisms respire?</summary>
+      <div class="answer">All organisms, from microscopic bacteria and protists to plants, fungi, and animals.</div>
+    </details>
+    <details>
+      <summary>What is the connection between cellular respiration and photosynthesis?</summary>
+      <div class="answer">Photosynthesis and cellular respiration are connected in a cycle of energy and matter where the products of one process are the reactants of the other.</div>
+    </details>
+    <details>
+      <summary>What is the difference between aerobic and anaerobic respiration in humans?</summary>
+      <div class="answer">Aerobic respiration occurs with oxygen and releases more energy but more slowly. Anaerobic respiration occurs without oxygen and releases less energy but more quickly.</div>
+    </details>
+    <details>
+      <summary>What is ATP? What does it stand for?</summary>
+      <div class="answer">ATP is the main energy-carrying molecule. ATP stands for adenosine triphosphate.<br/>
+      <img src="https://i.imgur.com/cM2r9h2.png" alt="ATP molecule diagram" style="max-width:100%; margin-top:8px;" />
+      </div>
+    </details>
+    <details>
+      <summary>Why are mitochondria called "the powerhouse of the cell"?</summary>
+      <div class="answer">Because they are in charge of extracting energy from food via cellular respiration.</div>
+    </details>
+    <details>
+      <summary>What simple sugar is broken down in the mitochondria? Add its name and formula.</summary>
+      <div class="answer">The simple sugar that is broken down in the mitochondria is <b>glucose</b>, with the chemical formula <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></b>.</div>
+    </details>
+    <details>
+      <summary>Why do some cells have more mitochondria? Give an example.</summary>
+      <div class="answer">Some cells have more mitochondria because they need a greater supply of ATP for their high energy demands. Examples: cardiac muscle cells, skeletal muscle cells.</div>
+    </details>
+    <details>
+      <summary>Mitochondria are amazing! List the reasons why it is fantastic.</summary>
+      <div class="answer">
+        Mitochondria are found in nearly all eukaryotic cells including plants, animals, fungi, and protists.<br/><br/>
+        They can quickly change shape and move around within the cell as needed.<br/><br/>
+        Mitochondria can reproduce by growing larger and then dividing when the cell requires more energy, such as during exercise, increasing their number particularly in muscle cells.<br/><br/>
+        Conversely, if the cell needs less energy, some mitochondria die or become inactive.<br/><br/>
+        Mitochondria are essential for important cell pumps that maintain sodium and potassium balance necessary for life.<br/><br/>
+        Interestingly, mitochondria have similarities to bacteria, leading to the endosymbiosis theory that they originated from bacteria absorbed by complex cells.
+      </div>
+    </details>
+  </section>
+
+  <section class="quiz-section">
+    <h2>Quiz: Test Your Mitochondria Knowledge</h2>
+    <form id="quizForm">
+      <div class="quiz-question">
+        1) Where does cellular respiration happen?<br/>
+        <ul class="quiz-options">
+          <li><label><input type="radio" name="q1" value="wrong" /> Mainly in the nucleus</label></li>
+          <li><label><input type="radio" name="q1" value="correct" /> In the cytoplasm and mitochondria</label></li>
+          <li><label><input type="radio" name="q1" value="wrong" /> In the cell membrane</label></li>
+        </ul>
+      </div>
+
+      <div class="quiz-question">
+        2) What is the molecule broken down for energy in mitochondria?<br/>
+        <ul class="quiz-options">
+          <li><label><input type="radio" name="q2" value="correct" /> Glucose</label></li>
+          <li><label><input type="radio" name="q2" value="wrong" /> Oxygen</label></li>
+          <li><label><input type="radio" name="q2" value="wrong" /> Carbon dioxide</label></li>
+        </ul>
+      </div>
+
+      <div class="quiz-question">
+        3) What does ATP stand for?<br/>
+        <ul class="quiz-options">
+          <li><label><input type="radio" name="q3" value="wrong" /> Adenosine di-phosphate</label></li>
+          <li><label><input type="radio" name="q3" value="correct" /> Adenosine tri-phosphate</label></li>
+          <li><label><input type="radio" name="q3" value="wrong" /> Adenine tri-phosphate</label></li>
+        </ul>
+      </div>
+
+      <div class="quiz-question">
+        4) Why do some cells have more mitochondria?<br/>
+        <ul class="quiz-options">
+          <li><label><input type="radio" name="q4" value="wrong" /> Because they don't use energy</label></li>
+          <li><label><input type="radio" name="q4" value="correct" /> They have high energy demand</label></li>
+          <li><label><input type="radio" name="q4" value="wrong" /> They reproduce rapidly</label></li>
+        </ul>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+    </form>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+</main>
+<footer>
+  &copy; 2025 Interactive Mitochondria Learning
+</footer>
+
+<script>
+  // Tab switching functionality
+  const tabDiagram = document.getElementById('tabDiagram');
+  const tabMicrograph = document.getElementById('tabMicrograph');
+  const mitoImage = document.getElementById('mitoImage');
+
+  tabDiagram.addEventListener('click', () => {
+    tabDiagram.classList.add('active');
+    tabMicrograph.classList.remove('active');
+    mitoImage.src = "https://i.imgur.com/3PxBcAI.jpg"; // labeled diagram from your image sample
+    mitoImage.alt = "Labeled mitochondrion diagram";
+  });
+
+  tabMicrograph.addEventListener('click', () => {
+    tabMicrograph.classList.add('active');
+    tabDiagram.classList.remove('active');
+    mitoImage.src = "https://i.imgur.com/KqwUuoc.jpg"; // electron micrograph from your provided images
+    mitoImage.alt = "Mitochondrion electron micrograph";
+  });
+
+  // Quiz functionality
+  function submitQuiz() {
+    const form = document.getElementById('quizForm');
+    const resultsDiv = document.getElementById('quizResult');
+    let score = 0;
+    let total = 4;
+    let unanswered = false;
+
+    // Check answers
+    for (let i = 1; i <= total; i++) {
+      const options = form['q' + i];
+      let answered = false;
+      for (const opt of options) {
+        if (opt.checked) {
+          answered = true;
+          if (opt.value === 'correct') score++;
+          break;
+        }
+      }
+      if (!answered) {
+        alert('Please answer question ' + i);
+        unanswered = true;
+        break;
+      }
+    }
+    if (unanswered) return;
+
+    // Show result message
+    resultsDiv.innerHTML = `You scored ${score} out of ${total} (${(score / total) * 100}%).`;
+  }
+</script>
+</body>
+</html>
